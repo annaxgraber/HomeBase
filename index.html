@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HomeBase — פלטפורמה לחיבור בין חיילים בודדים למשפחות מארחות, תרומות ציוד וליווי אישי. פרויקט ממשק אדם-מחשב (HCI) מכללת אפקה." />
+  <title>HomeBase | בית חם לחיילים בודדים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">דלג לתוכן המרכזי</a>
+
+  <!-- Header / Top Breadth Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="HomeBase">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path d="M4 14.5L16 5l12 9.5V26a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V14.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 22.5s-4.5-2.7-4.5-5.7a2.6 2.6 0 0 1 4.5-1.7 2.6 2.6 0 0 1 4.5 1.7c0 3-4.5 5.7-4.5 5.7Z" fill="#C97B4B"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name">HomeBase</strong>
+          <small class="brand-sub" data-i18n="brand_sub">בית חם לחיילים בודדים</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <button class="nav-link active" data-nav="home" data-i18n="nav_home">ראשי</button>
+        <button class="nav-link" data-nav="hosting" data-i18n="nav_hosting">אירוח</button>
+        <button class="nav-link" data-nav="donations" data-i18n="nav_donations">תרומות ציוד</button>
+        <button class="nav-link" data-nav="messages" data-i18n="nav_messages">
+          צ'אט
+          <span class="nav-badge" aria-label="unread">1</span>
+        </button>
+        <button class="nav-link" data-nav="scenarios" data-i18n="nav_scenarios">תרחישי עומק</button>
+        <button class="nav-link" data-nav="research" data-i18n="nav_research">מחקר וחלק ב׳</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="contrast-toggle" class="icon-btn" type="button" title="ניגודיות גבוהה" data-i18n-title="contrast_title" aria-label="Toggle high contrast">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 1 0 18V3Z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <button id="profile-btn" class="profile-btn" type="button">
+          <span class="avatar-dot" id="active-role-dot" aria-hidden="true">ל</span>
+          <span class="profile-label" id="active-role-label" data-i18n="role_soldier_short">חייל בודד</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <button class="mobile-nav-link active" data-nav="home" data-i18n="nav_home">ראשי</button>
+      <button class="mobile-nav-link" data-nav="hosting" data-i18n="nav_hosting">אירוח</button>
+      <button class="mobile-nav-link" data-nav="donations" data-i18n="nav_donations">תרומות ציוד</button>
+      <button class="mobile-nav-link" data-nav="messages" data-i18n="nav_messages">צ'אט</button>
+      <button class="mobile-nav-link" data-nav="scenarios" data-i18n="nav_scenarios">תרחישי עומק</button>
+      <button class="mobile-nav-link" data-nav="research" data-i18n="nav_research">מחקר וחלק ב׳</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow" data-i18n="hero_eyebrow">קהילה מאומתת • פשטות וביטחון</span>
+            <h1 id="hero-title" data-i18n="hero_title">מקום שמרגיש כמו בית, בכל סוף שבוע ובכל רגע.</h1>
+            <p class="hero-lead" data-i18n="hero_lead">
+              HomeBase מחברת בין חיילים בודדים למשפחות מארחות ותורמי ציוד בישראל — בקלות, בלי מבוכה ועם התאמה אישית מלאה לאורח החיים, לשפה ולמיקום.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary btn-lg" data-nav="hosting" data-i18n="cta_find_host">מצא משפחה מארחת</button>
+              <button class="btn btn-secondary btn-lg" data-open-scenario="family-onboarding" data-i18n="cta_become_host">הצטרפו כמשפחה מארחת</button>
+              <button class="btn btn-ghost btn-lg" data-nav="donations" data-i18n="cta_donate">תרומת ציוד לדירה</button>
+            </div>
+            <div class="hero-trust-row">
+              <span class="trust-pill"><span aria-hidden="true">✓</span> <span data-i18n="trust_verified">פרופילים מאומתים</span></span>
+              <span class="trust-pill"><span aria-hidden="true">💬</span> <span data-i18n="trust_chat">שיחת היכרות קצרה מראש</span></span>
+              <span class="trust-pill"><span aria-hidden="true">⚡</span> <span data-i18n="trust_spontaneous">אירוח ספונטני ברגע האחרון</span></span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card-stack">
+              <article class="preview-card preview-main">
+                <div class="preview-top">
+                  <div class="preview-avatar sage">י</div>
+                  <div>
+                    <h3 data-i18n="hero_card_name">משפחת כהן — צפון הארץ</h3>
+                    <p data-i18n="hero_card_meta">ארוחת שישי • שומר כשרות • עברית ואנגלית</p>
+                  </div>
+                  <span class="verified-chip" data-i18n="verified">מאומת</span>
+                </div>
+                <div class="preview-tags">
+                  <span class="chip" data-i18n="tag_pickup">איסוף מהרכבת</span>
+                  <span class="chip" data-i18n="tag_laundry">כביסה וקיפול</span>
+                  <span class="chip warm" data-i18n="tag_open_shabbat">פנויים לשישי הקרוב</span>
+                </div>
+                <div class="preview-footer">
+                  <span class="preview-note" data-i18n="hero_card_quote">״הדלת שלנו פתוחה — בלי לחץ ועם אוכל ביתי חם.״</span>
+                </div>
+              </article>
+
+              <article class="preview-card preview-float-1">
+                <span class="mini-icon">🚗</span>
+                <div>
+                  <strong data-i18n="hero_float1_title">הסעה מתחנת הרכבת</strong>
+                  <small data-i18n="hero_float1_sub">80% מהמשפחות מציעות איסוף</small>
+                </div>
+              </article>
+
+              <article class="preview-card preview-float-2">
+                <span class="mini-icon">🛋️</span>
+                <div>
+                  <strong data-i18n="hero_float2_title">מיקרוגל ושטיח לדירה</strong>
+                  <small data-i18n="hero_float2_sub">תרומה זמינה ברמת גן</small>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Survey Snapshot -->
+      <section class="section stats-band">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <strong class="stat-num">68.8%</strong>
+              <span class="stat-label" data-i18n="stat_alone">מהחיילים מבלים סופ״ש וחגים לבד</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-num">87.5%</strong>
+              <span class="stat-label" data-i18n="stat_info">דורשים מידע מפורט על המשפחה מראש</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-num">86.7%</strong>
+              <span class="stat-label" data-i18n="stat_meals">מהמשפחות שמחות להציע ארוחת שישי</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-num">3.8 / 5</strong>
+              <span class="stat-label" data-i18n="stat_willing">ממוצע נכונות לשימוש באפליקציה (N=31)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Simple Paths -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head center">
+            <h2 data-i18n="how_title">איך HomeBase עובדת?</h2>
+            <p data-i18n="how_sub">שלוש אפשרויות ברורות ופשוטות — כדי שכל אחד ימצא בדיוק את מה שהוא צריך.</p>
+          </div>
+
+          <div class="cards-3">
+            <article class="feature-card">
+              <div class="feature-icon sage" aria-hidden="true">🏠</div>
+              <h3 data-i18n="path1_title">חיילים בודדים</h3>
+              <p data-i18n="path1_desc">מצאו משפחה מארחת לפי אזור, כשרות, שבת, שפה, תזונה ונגישות לתחבורה ציבורית — עם שיחת היכרות קצרה לפני ההגעה.</p>
+              <button class="text-link" data-nav="hosting" data-i18n="path1_cta">לחיפוש משפחה מארחת ←</button>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon warm" aria-hidden="true">🤝</div>
+              <h3 data-i18n="path2_title">משפחות מארחות</h3>
+              <p data-i18n="path2_desc">פתחו את הבית בקצב שלכם — אירוח ספונטני או קבוע, ארוחת שישי, איסוף מהרכבת או כביסה. שליטה מלאה ואימות פשוט.</p>
+              <button class="text-link" data-open-scenario="family-onboarding" data-i18n="path2_cta">להצטרפות ואימות ←</button>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon slate" aria-hidden="true">📦</div>
+              <h3 data-i18n="path3_title">תרומות ציוד לדירה</h3>
+              <p data-i18n="path3_desc">יש לכם מוצר חשמל, מיטה או שטיח פנוי? צלמו והעלו תוך דקה — חייל בודד באזור יתאם איסוף ישירות מולכם.</p>
+              <button class="text-link" data-nav="donations" data-i18n="path3_cta">ללוח התרומות ←</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prototype Entry Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="callout-banner">
+            <div>
+              <span class="eyebrow light" data-i18n="banner_eyebrow">חלק ב׳ • אב-טיפוס אינטראקטיבי</span>
+              <h2 data-i18n="banner_title">התנסו בשני תרחישי העומק שלנו</h2>
+              <p data-i18n="banner_desc">בדקו צעד-אחר-צעד גם את המסלול הראשי וגם את המסלול החלופי (דחיית אימות / משפחה לא זמינה), בדיוק לפי דרישות קורס HCI.</p>
+            </div>
+            <div class="callout-actions">
+              <button class="btn btn-light" data-open-scenario="soldier-booking" data-i18n="banner_btn1">תרחיש 1: חייל מזמין אירוח</button>
+              <button class="btn btn-outline-light" data-open-scenario="family-onboarding" data-i18n="banner_btn2">תרחיש 2: משפחה מצטרפת</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: HOSTING DIRECTORY ==================== -->
+    <section id="view-hosting" class="view" aria-labelledby="hosting-title">
+      <div class="container section">
+        <div class="section-head row-between">
+          <div>
+            <span class="eyebrow" data-i18n="hosting_eyebrow">מסך רוחב • התאמה חכמה</span>
+            <h1 id="hosting-title" data-i18n="hosting_title">משפחות מארחות מאומתות</h1>
+            <p data-i18n="hosting_sub">סינונים נפרדים לכשרות ולשמירת שבת (בעקבות ממצאי הסקר), מידע מלא מראש ואפשרות לאירוח ספונטני.</p>
+          </div>
+          <button class="btn btn-primary" data-open-scenario="soldier-booking" data-i18n="start_guided_booking">✨ הפעלת תרחיש הזמנה מודרך</button>
+        </div>
+
+        <!-- Filter Panel -->
+        <div class="filter-panel" role="region" aria-label="Filters">
+          <div class="filter-row">
+            <div class="field">
+              <label for="filter-search" data-i18n="filter_search_label">חיפוש חופשי</label>
+              <input id="filter-search" type="search" placeholder="עיר, שם משפחה, תכונה..." data-i18n-placeholder="filter_search_ph" />
+            </div>
+
+            <div class="field">
+              <label for="filter-region" data-i18n="filter_region">אזור בארץ</label>
+              <select id="filter-region">
+                <option value="all" data-i18n="opt_all">הכל</option>
+                <option value="north" data-i18n="region_north">צפון</option>
+                <option value="sharon" data-i18n="region_sharon">השרון</option>
+                <option value="center" data-i18n="region_center">מרכז / תל אביב</option>
+                <option value="jerusalem" data-i18n="region_jerusalem">ירושלים</option>
+                <option value="south" data-i18n="region_south">דרום</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-kashrut" data-i18n="filter_kashrut">כשרות (סינון נפרד)</label>
+              <select id="filter-kashrut">
+                <option value="all" data-i18n="opt_all">הכל</option>
+                <option value="kosher" data-i18n="kashrut_kosher">שומר כשרות</option>
+                <option value="non-kosher" data-i18n="kashrut_non">לא שומר כשרות</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-shabbat" data-i18n="filter_shabbat">שמירת שבת (סינון נפרד)</label>
+              <select id="filter-shabbat">
+                <option value="all" data-i18n="opt_all">הכל</option>
+                <option value="shabbat" data-i18n="shabbat_yes">שומר שבת</option>
+                <option value="secular" data-i18n="shabbat_no">לא שומר שבת</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-lang" data-i18n="filter_lang">שפה מדוברת</label>
+              <select id="filter-lang">
+                <option value="all" data-i18n="opt_all">הכל</option>
+                <option value="he" data-i18n="lang_he">עברית</option>
+                <option value="en" data-i18n="lang_en">אנגלית</option>
+                <option value="ru" data-i18n="lang_ru">רוסית</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chip-filters">
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-lastminute" />
+              <span data-i18n="chip_lastminute">⚡ אירוח ברגע האחרון</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-ride" />
+              <span data-i18n="chip_ride">🚗 הסעה / איסוף</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-friend" />
+              <span data-i18n="chip_friend">👥 אפשר לבוא עם חבר/ה</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-veg" />
+              <span data-i18n="chip_veg">🥗 ידידותי לצמחונים/טבעונים</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-lgbtq" />
+              <span data-i18n="chip_lgbtq">🏳️‍🌈 בית מכיל וידידותי ללהט״ב</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-laundry" />
+              <span data-i18n="chip_laundry">🧺 כביסה וקיפול</span>
+            </label>
+            <button id="reset-filters" class="btn-link" type="button" data-i18n="reset_filters">ניקוי סינונים</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="hosting-count"></span>
+        </div>
+
+        <div id="hosting-grid" class="hosting-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EQUIPMENT DONATIONS ==================== -->
+    <section id="view-donations" class="view" aria-labelledby="donations-title">
+      <div class="container section">
+        <div class="section-head row-between">
+          <div>
+            <span class="eyebrow" data-i18n="donations_eyebrow">סיוע לוגיסטי • ציוד לדירה</span>
+            <h1 id="donations-title" data-i18n="donations_title">לוח תרומות ציוד ורהיטים</h1>
+            <p data-i18n="donations_sub">מענה ישיר לקושי הלוגיסטי של חיילים בודדים בריהוט הדירה — העלאת פריט בתוך דקה ותיאום איסוף מהיר.</p>
+          </div>
+          <button id="open-donate-modal" class="btn btn-primary" data-i18n="btn_upload_donation">+ העלאת תרומה חדשה</button>
+        </div>
+
+        <div class="tab-pills" id="donation-category-tabs" role="tablist">
+          <button class="tab-pill active" data-cat="all" role="tab" data-i18n="cat_all">הכל</button>
+          <button class="tab-pill" data-cat="appliances" role="tab" data-i18n="cat_appliances">מוצרי חשמל</button>
+          <button class="tab-pill" data-cat="furniture" role="tab" data-i18n="cat_furniture">ריהוט</button>
+          <button class="tab-pill" data-cat="kitchen" role="tab" data-i18n="cat_kitchen">מטבח וכלים</button>
+          <button class="tab-pill" data-cat="textiles" role="tab" data-i18n="cat_textiles">טקסטיל ושטיחים</button>
+        </div>
+
+        <div id="donations-grid" class="donations-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MESSAGES / CHAT ==================== -->
+    <section id="view-messages" class="view" aria-labelledby="messages-title">
+      <div class="container section">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="chat_eyebrow">תקשורת רציפה ובטוחה</span>
+          <h1 id="messages-title" data-i18n="chat_title">צ׳אט ושיחת היכרות</h1>
+          <p data-i18n="chat_sub">56.2% מהחיילים ציינו ששיחת היכרות קצרה מראש מפחיתה מבוכה ומייצרת תחושת ביטחון.</p>
+        </div>
+
+        <div class="chat-shell">
+          <aside class="chat-list" id="chat-threads" aria-label="Conversations"></aside>
+
+          <div class="chat-main">
+            <div class="chat-header">
+              <div class="chat-peer">
+                <div class="preview-avatar sage" id="chat-peer-avatar">י</div>
+                <div>
+                  <strong id="chat-peer-name">—</strong>
+                  <small id="chat-peer-status">—</small>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button id="video-call-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="btn_video_call">📹 שיחת וידאו קצרה</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+            <div class="quick-prompts" id="quick-prompts"></div>
+
+            <form class="chat-input-bar" id="chat-form">
+              <input id="chat-input" type="text" placeholder="כתבו הודעה..." data-i18n-placeholder="chat_placeholder" autocomplete="off" />
+              <button class="btn btn-primary" type="submit" data-i18n="chat_send">שליחה</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: INTERACTIVE DEPTH SCENARIOS ==================== -->
+    <section id="view-scenarios" class="view" aria-labelledby="scenarios-title">
+      <div class="container section">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="scen_eyebrow">חלק ב׳ • סעיף 2</span>
+          <h1 id="scenarios-title" data-i18n="scen_title">תרחישי עומק אינטראקטיביים</h1>
+          <p data-i18n="scen_sub">בחרו תרחיש עומק והתנסו בזרימה המלאה — כולל אפשרות להדמיית מסלול אלטרנטיבי (כפי שנדרש בדוגמאות).</p>
+        </div>
+
+        <div class="scenario-switcher" role="tablist">
+          <button class="scenario-switch-btn active" data-scenario-tab="soldier-booking" role="tab">
+            <span class="switch-num">01</span>
+            <div>
+              <strong data-i18n="ds1_title">חייל בודד מזמין אירוח לשבת</strong>
+              <small data-i18n="ds1_sub">כולל סינון, פרופיל מאומת, צ׳אט ומסלול חלופי</small>
+            </div>
+          </button>
+          <button class="scenario-switch-btn" data-scenario-tab="family-onboarding" role="tab">
+            <span class="switch-num">02</span>
+            <div>
+              <strong data-i18n="ds2_title">משפחה מארחת מצטרפת ועוברת אימות</strong>
+              <small data-i18n="ds2_sub">כולל העלאת מסמך, בדיקת מערכת ודחייה חלופית</small>
+            </div>
+          </button>
+        </div>
+
+        <div id="scenario-playground" class="scenario-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: RESEARCH & PART B ==================== -->
+    <section id="view-research" class="view" aria-labelledby="research-title">
+      <div class="container section">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="res_eyebrow">קורס ממשק אדם-מחשב (HCI) • מכללת אפקה</span>
+          <h1 id="research-title" data-i18n="res_title">מחקר אקדמי, תובנות ודרישות חלק ב׳</h1>
+          <p data-i18n="res_sub">חברי הקבוצה: אדוה אזולאי, מור גונן, אנה גרבר, שגיא זנגו • פרויקט סופי: HomeBase</p>
+        </div>
+
+        <!-- Research Sub-Tabs -->
+        <div class="tab-pills" id="research-tabs" role="tablist">
+          <button class="tab-pill active" data-rtab="partb" role="tab" data-i18n="rtab_partb">אפיון חלק ב׳ וכללי עיצוב</button>
+          <button class="tab-pill" data-rtab="usecases" role="tab" data-i18n="rtab_usecases">תרחישי שימוש ואלטרנטיבות</button>
+          <button class="tab-pill" data-rtab="survey" role="tab" data-i18n="rtab_survey">ממצאי סקר (N=31)</button>
+          <button class="tab-pill" data-rtab="personas" role="tab" data-i18n="rtab_personas">פרסונות (6)</button>
+          <button class="tab-pill" data-rtab="academic" role="tab" data-i18n="rtab_academic">מחקר אקדמי ומתחרים</button>
+          <button class="tab-pill" data-rtab="eval" role="tab" data-i18n="rtab_eval">הערכת שמישות ושיפורים</button>
+        </div>
+
+        <!-- Tab 1: Part B Conceptual Characterization -->
+        <div class="rtab-panel active" id="rtab-partb">
+          <div class="doc-grid">
+            <article class="doc-card span-2">
+              <h2 data-i18n="conceptual_title">אפיון קונספטואלי — נימוקי העיצוב (חלק ב׳, סעיף 1)</h2>
+              <p data-i18n="conceptual_p1">
+                העיצוב של HomeBase נשען ישירות על עקרונות ממשק אדם-מחשב שנלמדו ועל ממצאי מחקר המשתמשים: ראשית, שילבנו פשטות ויזואלית ומעט עומס קוגניטיבי (Progressive Disclosure) כך שגם משתמשים שאינם טכנולוגיים כמו ״מירי״ (50) יוכלו לנווט בקלות באמצעות ניווט רוחבי ברור של מסכים מרכזיים בלבד, כפתורים גדולים וניגודיות גבוהה (כולל מצב ניגודיות נגיש). בחרנו בפלטת צבעים חמה ורגועה — ירוק-מרווה וטרקוטה — כדי לייצר תחושת בית, אמון וביטחון במקום מראה צבאי נוקשה.
+              </p>
+              <p data-i18n="conceptual_p2">
+                שנית, בעקבות הסקר והראיונות (N=31), פיצלנו את סינוני הכשרות ושמירת השבת לשני שדות נפרדים, הדגשנו מידע מפורט מראש על המשפחה (ילדים, חיות מחמד, שפות, נגישות תחבורתית ותזונה) כדי להפחית מבוכה (56.2%), והוספנו תגיות אימות, אופציית ״אירוח ברגע האחרון״, תגית ידידותית ללהט״ב והתאמת שפה מלאה (עברית RTL ↔ אנגלית LTR) עבור חיילים עולים ומתנדבים דוברי אנגלית כמו ״ליאור״.
+              </p>
+            </article>
+
+            <article class="doc-card">
+              <h3 data-i18n="breadth_title">מסכי הרוחב ברמה הראשונה</h3>
+              <ul class="check-list">
+                <li data-i18n="breadth_1">מסך ראשי (Home) — בחירת תפקיד, נתוני מפתח והצעות מאומתות</li>
+                <li data-i18n="breadth_2">אירוח משפחות — חיפוש וסינון מתקדם (כשרות/שבת נפרדים)</li>
+                <li data-i18n="breadth_3">תרומות ציוד — לוח לוגיסטי והעלאת פריט בתוך דקה</li>
+                <li data-i18n="breadth_4">צ׳אט ושיחת וידאו — תקשורת רציפה עם הודעות פתיחה מוכנות</li>
+                <li data-i18n="breadth_5">תרחישי עומק — סימולטור אינטראקטיבי של שני התרחישים</li>
+                <li data-i18n="breadth_6">מחקר וחלק ב׳ — שקיפות מלאה לממצאים ולשיפורים</li>
+              </ul>
+            </article>
+
+            <article class="doc-card">
+              <h3 data-i18n="principles_title">עקרונות HCI מיושמים</h3>
+              <ul class="check-list">
+                <li data-i18n="prin_1"><strong>נראות ופשטות:</strong> היררכיה טיפוגרפית ברורה והפרדה ויזואלית נדיבה.</li>
+                <li data-i18n="prin_2"><strong>מניעת טעויות:</strong> אימות טפסים בזמן אמת ודוגמאות חלופיות ברורות.</li>
+                <li data-i18n="prin_3"><strong>משוב מיידי:</strong> הודעות Toast, סרגלי התקדמות ותגי סטטוס.</li>
+                <li data-i18n="prin_4"><strong>נגישות מלאה:</strong> דילוג לתוכן, פוקוס מקלדת, RTL/LTR ומצב ניגודיות.</li>
+                <li data-i18n="prin_5"><strong>אמון ופרטיות:</strong> תגי אימות, פרטיות תמונה וציון שקיפות מראש.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Use Cases & Alternatives (modeled on the uploaded example image!) -->
+        <div class="rtab-panel" id="rtab-usecases">
+          <p class="section-note" data-i18n="uc_intro">דוגמאות מותאמות לפרויקט HomeBase לפי המבנה שנלמד (תרחיש שימוש ממוספר + אלטרנטיבות במקרה של דחייה או אי-זמינות):</p>
+          <div id="usecases-grid" class="usecases-grid"></div>
+        </div>
+
+        <!-- Tab 3: Survey Findings -->
+        <div class="rtab-panel" id="rtab-survey">
+          <div class="doc-grid">
+            <article class="doc-card">
+              <h3 data-i18n="survey_soldiers_title">חיילים בודדים (16 משיבים — 51.2%)</h3>
+              <div id="survey-soldiers-bars" class="bar-chart"></div>
+            </article>
+            <article class="doc-card">
+              <h3 data-i18n="survey_families_title">משפחות מארחות (15 משיבים — 48.8%)</h3>
+              <div id="survey-families-bars" class="bar-chart"></div>
+            </article>
+            <article class="doc-card span-2">
+              <h3 data-i18n="survey_open_title">תובנות פתוחות מהסקר (28/11/2026 – 03/12/2026)</h3>
+              <div class="insight-pills">
+                <span class="insight-pill" data-i18n="open_1">פיצול סינון כשרות ושמירת שבת לשניים נפרדים</span>
+                <span class="insight-pill" data-i18n="open_2">תגית ידידותית לקהילת הלהט״ב</span>
+                <span class="insight-pill" data-i18n="open_3">סינון תזונה מפורט (צמחונות, טבעונות, אלרגיות)</span>
+                <span class="insight-pill" data-i18n="open_4">אפשרות להחלפת תמונה ושקיפות לגבי מיקום ותחבורה</span>
+                <span class="insight-pill" data-i18n="open_5">ציון האם מגיעים עם נשק לאירוח</span>
+                <span class="insight-pill" data-i18n="open_6">חוות דעת וביקורות מחיילים שהתארחו בעבר</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 4: Personas -->
+        <div class="rtab-panel" id="rtab-personas">
+          <div id="personas-grid" class="personas-grid"></div>
+        </div>
+
+        <!-- Tab 5: Academic Research & Competitors -->
+        <div class="rtab-panel" id="rtab-academic">
+          <div class="doc-grid">
+            <article class="doc-card span-2">
+              <h2 data-i18n="acad_title">סיכום המחקר האקדמי — חיילים בודדים בישראל</h2>
+              <p data-i18n="acad_p1">
+                אוכלוסיית החיילים הבודדים מתחלקת לשתי קבוצות מרכזיות: צעירים יהודים מהתפוצות שמגיעים להתנדב לצה״ל (כ״שער כניסה״ לחברה הישראלית), וצעירים ישראלים ללא גב משפחתי יציב שרואים בשירות הזדמנות לבנות שגרה בטוחה.
+              </p>
+              <p data-i18n="acad_p2">
+                הפער המרכזי הוא בין הציפיות למציאות: למרות סיוע כספי ותוכניות קיימות, היעדר ״קן משפחתי״ מייצר בדידות, ניכור, קושי בבירוקרטיה ושפה, קושי לוגיסטי בריהוט וציוד לדירה, וסיכון מוגבר לקשיים נפשיים ופוסט-טראומה (Mandelbaum, 2025). מחקרים מצביעים על קשר ישיר בין יצירת קשרים חברתיים ומשפחתיים במהלך השירות לבין ההחלטה להישאר ולחיות בישראל לאחריו (Yohanani, 2022–2024; Shklyan, 2022).
+              </p>
+              <div class="bib-box">
+                <strong data-i18n="bib_title">ביבליוגרפיה נבחרת:</strong>
+                <ul>
+                  <li>Mandelbaum, F. (2025). Childhood trauma, loneliness, social support and PTSD/C-PTSD in lone and non-lone soldiers during Israel-Hamas war.</li>
+                  <li>Schmutz, T. (2022). “Lone Soldiers” in the Israeli Military. <em>Terrorism and Political Violence</em>.</li>
+                  <li>Shklyan, K. (2022). Disillusioned defenders? Integration challenges of American Jewish return migrants in the IDF. <em>Nations and Nationalism</em>.</li>
+                  <li>Yohanani, L. (2022, 2023, 2024). Fighting to belong: Diaspora soldiers, immigration and national identity in Israel.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="doc-card span-2">
+              <h2 data-i18n="comp_title">ניתוח מתחרים (מתוך המחקר)</h2>
+              <div class="table-wrap">
+                <table class="comp-table" id="competitor-table"></table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 6: Usability Evaluation & Improvements (Part B Section 3) -->
+        <div class="rtab-panel" id="rtab-eval">
+          <div class="doc-grid">
+            <article class="doc-card span-2">
+              <h2 data-i18n="eval_title">הערכת שמישות ונקודות לשיפור (חלק ב׳, סעיף 3)</h2>
+              <p data-i18n="eval_intro">לאחר הצגת האב-טיפוס הראשוני למשתמשים פוטנציאליים (חייל בודד עולה ומשפחה מארחת) בשיטת Thinking Aloud והערכה היוריסטית, זוהו הנקודות הבאות לשיפור ויושמו בגרסה המעודכנת (בונוס):</p>
+              <div id="improvements-list" class="improvements-list"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>HomeBase</strong>
+        <p data-i18n="footer_copy">פרויקט סופי בקורס ממשק אדם-מחשב (HCI) • המחלקה להנדסת תוכנה, מכללת אפקה • אדוה אזולאי, מור גונן, אנה גרבר, שגיא זנגו</p>
+      </div>
+      <div class="footer-links">
+        <button class="btn-link" data-nav="hosting" data-i18n="nav_hosting">אירוח</button>
+        <button class="btn-link" data-nav="donations" data-i18n="nav_donations">תרומות ציוד</button>
+        <button class="btn-link" data-nav="scenarios" data-i18n="nav_scenarios">תרחישי עומק</button>
+        <button class="btn-link" data-nav="research" data-i18n="nav_research">מחקר וחלק ב׳</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Family Profile Details -->
+  <div id="family-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="family-modal-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close-modal="family-modal" aria-label="Close">✕</button>
+      <div id="family-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Equipment Donation -->
+  <div id="donate-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close-modal="donate-modal" aria-label="Close">✕</button>
+      <h2 id="donate-modal-title" data-i18n="donate_modal_title">העלאת תרומת ציוד חדשה</h2>
+      <form id="donate-form" class="stacked-form">
+        <div class="field">
+          <label for="don-title" data-i18n="don_label_title">שם הפריט</label>
+          <input id="don-title" required placeholder="למשל: טוסטר אובן חדש" data-i18n-placeholder="don_ph_title" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="don-cat" data-i18n="don_label_cat">קטגוריה</label>
+            <select id="don-cat">
+              <option value="appliances" data-i18n="cat_appliances">מוצרי חשמל</option>
+              <option value="furniture" data-i18n="cat_furniture">ריהוט</option>
+              <option value="kitchen" data-i18n="cat_kitchen">מטבח וכלים</option>
+              <option value="textiles" data-i18n="cat_textiles">טקסטיל ושטיחים</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="don-city" data-i18n="don_label_city">עיר / אזור איסוף</label>
+            <input id="don-city" required placeholder="למשל: רמת גן" data-i18n-placeholder="don_ph_city" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="don-condition" data-i18n="don_label_cond">מצב הפריט</label>
+          <select id="don-condition">
+            <option value="new" data-i18n="cond_new">חדש / כמעט חדש</option>
+            <option value="good" data-i18n="cond_good">מצב מצוין</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="don-desc" data-i18n="don_label_desc">פרטים נוספים והערות לאיסוף</label>
+          <textarea id="don-desc" rows="3" placeholder="מידות, זמני איסוף נוחים..." data-i18n-placeholder="don_ph_desc"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" data-i18n="don_submit">פרסום התרומה ללוח</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Role / Persona Switcher (Profile) -->
+  <div id="profile-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" type="button" data-close-modal="profile-modal" aria-label="Close">✕</button>
+      <h2 id="profile-modal-title" data-i18n="profile_modal_title">בחירת סוג משתמש (הדגמת HCI)</h2>
+      <p class="muted" data-i18n="profile_modal_sub">החליפו בין הפרסונות המרכזיות והמשניות כדי לבחון את האפליקציה מנקודות מבט שונות.</p>
+      <div class="role-options" id="role-options">
+        <button class="role-option active" data-role="soldier">
+          <span class="role-emoji">🪖</span>
+          <div>
+            <strong data-i18n="role_soldier_title">חייל בודד (ליאור, 20)</strong>
+            <small data-i18n="role_soldier_desc">משתמש עיקרי • דובר אנגלית • מחפש אירוח לשבת</small>
+          </div>
+        </button>
+        <button class="role-option" data-role="family">
+          <span class="role-emoji">🏡</span>
+          <div>
+            <strong data-i18n="role_family_title">משפחה מארחת (יעל, 58)</strong>
+            <small data-i18n="role_family_desc">משתמש עיקרי • צפון • כשרות ושבת</small>
+          </div>
+        </button>
+        <button class="role-option" data-role="donor">
+          <span class="role-emoji">📦</span>
+          <div>
+            <strong data-i18n="role_donor_title">תורם ציוד (מירי, 50)</strong>
+            <small data-i18n="role_donor_desc">משתמש משני • ממשק פשוט וברור</small>
+          </div>
+        </button>
+        <button class="role-option" data-role="welfare">
+          <span class="role-emoji">🧭</span>
+          <div>
+            <strong data-i18n="role_welfare_title">מש״קית ת״ש / רכזת ליווי</strong>
+            <small data-i18n="role_welfare_desc">משתמש משני • חיבור חיילים מופנמים למשפחות</small>
+          </div>
+        </button>
+      </div>
+      <div class="privacy-box">
+        <label class="toggle-chip wide">
+          <input type="checkbox" id="privacy-photo-toggle" />
+          <span data-i18n="privacy_photo_opt">הסתרת תמונת פרופיל עד לאישור ההתאמה (פרטיות)</span>
+        </label>
+        <label class="toggle-chip wide">
+          <input type="checkbox" id="weapon-notice-toggle" />
+          <span data-i18n="weapon_notice_opt">ציון מראש על הגעה עם נשק לאירוח</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Simulated Video Call -->
+  <div id="video-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-box modal-sm video-box">
+      <button class="modal-close" type="button" data-close-modal="video-modal" aria-label="Close">✕</button>
+      <div class="video-stage">
+        <div class="video-avatar-pulse">י</div>
+        <h3 id="video-modal-title" data-i18n="video_title">שיחת היכרות קצרה (הדמיה)</h3>
+        <p data-i18n="video_sub">מחובר אל משפחת כהן • אורך מומלץ: 3–5 דקות לתיאום ציפיות</p>
+        <div class="video-controls">
+          <button class="btn btn-secondary btn-sm" type="button" data-i18n="video_mute">🎙️ השתק</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-i18n="video_cam">📷 מצלמה</button>
+          <button class="btn btn-danger btn-sm" type="button" data-close-modal="video-modal" data-i18n="video_end">סיום שיחה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
